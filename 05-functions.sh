@@ -1,12 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-powitaj() {
-	echo "Cześć, $1"
-}
-
-powitaj "Arek"
-powitaj "Jarek"
+# Dwa kontrakty funkcji obok siebie: return zwraca kod do użycia w if, echo zwraca dane do przechwycenia przez $(...).
 
 czy_istnieje() {
 	if [[ -e "$1" ]]; then

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Sprawdza podaną ścieżkę i raportuje, czy to katalog (z liczbą elementów) czy plik (z rozmiarem). 
+# Wzorzec guard clauses z rozróżnialnymi kodami wyjścia.
 
 if [[ $# -lt 1 ]]; then
         echo "Użycie: $0 <ścieżka>" >&2
@@ -25,4 +27,3 @@ else
 	echo "Ścieżka istnieje, ale to nie jest zwykły plik ani katalog: $1" >&2
 	exit 3
 fi
-

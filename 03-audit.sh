@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Mini-audyt systemu: dane hosta, obecność sshd_config, liczba kont z UID ≥ 1000. 
+# Akumuluje błędy i zwraca kod zależny od stanu maszyny — nadaje się jako bramka w pipelinie.
+
 BLEDY=0
 
 # --- informacje ---
@@ -21,9 +24,6 @@ fi
 KONTA=$(awk -F: '$3>=1000 && $1!="nobody" {print $1}' /etc/passwd)
 LICZBA=$(echo "$KONTA" | grep -c . || true)
 
-# shellcheck disable=SC2001
-echo "$KONTA" | sed 's/^/       - /' 
-
 # oczekiwany stan: jedno konto operatora; wiecej = konto do wyjaśnienia
 if [[ $LICZBA -gt 1 ]]; then  
     echo "[FAIL] więcej kont użytkowników niż oczekiwano ($LICZBA)" >&2
@@ -31,6 +31,9 @@ if [[ $LICZBA -gt 1 ]]; then
 else
     echo "[OK]   liczba kont użytkowników: $LICZBA"
 fi
+
+# shellcheck disable=SC2001
+echo "$KONTA" | sed 's/^/       - /' 
 
 echo
 if [[ $BLEDY -gt 0 ]]; then
