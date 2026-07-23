@@ -72,7 +72,7 @@ Stosowane w każdym skrypcie w tym repo:
 
 - `#!/usr/bin/env bash` — interpreter wyszukiwany przez `env`, niezależnie od dystrybucji
 - `set -euo pipefail` — przerwanie przy pierwszym błędzie (`-e`), błąd przy
-  niezdefiniowanej zmiennej (`-u`), błąd gdy padnie dowolne ogniwo potoku (`-o pipefail`)
+  niezdefiniowanej zmiennej (`-u`), błąd gdy padnie dowolne ogniwo (`-o pipefail`)
 - walidacja wejścia jako guard clauses — wyjście przy błędzie, cisza przy sukcesie
 - komunikaty błędów na `stderr` (`>&2`), dane na `stdout`
 - kody wyjścia rozróżniają przyczynę błędu, nie tylko sam fakt
