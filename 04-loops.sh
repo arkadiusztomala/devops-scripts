@@ -1,10 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-for i in {1..5}; do
-	echo "Liczba: $i"
-done
-
+# Zestaw demonstracji pętli: for po zakresie, for po globie, while z licznikiem, for z warunkiem sprawdzającym bit wykonywalności plików.
 
 for f in *.sh; do
 	echo "Znaleziono plik skryptowy: $f"
@@ -20,7 +17,7 @@ echo "START!"
 for PLIK in *.sh; do
 	if [[ -x "$PLIK" ]]; then
 		echo "[OK] $PLIK"
-	else [[ ! -x "$PLIK" ]]
+	else
 		echo "[BRAK] $PLIK"
 	fi
 done
