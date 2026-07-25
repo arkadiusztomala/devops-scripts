@@ -1,0 +1,6 @@
+[
+  {"nazwa": "web-01", "region": "eu-central-1", "cpu": 2, "status": "running"},
+  {"nazwa": "web-02", "region": "eu-central-1", "cpu": 4, "status": "stopped"},
+  {"nazwa": "db-01", "region": "eu-central-2", "cpu": 8, "status": "running"}
+]
+
