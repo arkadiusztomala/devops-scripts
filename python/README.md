@@ -8,8 +8,8 @@ data — applied to the kind of data a cloud API actually returns.
 
 | program | what it does |
 |---|---|
-| `01-podstawy.py` | Basics of lists and dictionaries: reading values, iterating with a `for` loop, counting matches with an `if` condition. Output formatted with f-strings. |
-| `02-json.py` | Reads a `.json` file with the standard `json` library and reports on its contents. Same processing as `01-podstawy.py`, but the data comes from a file instead of being hard-coded — data separated from code. |
+| `01-basics.py` | Basics of lists and dictionaries: reading values, iterating with a `for` loop, counting matches with an `if` condition. Output formatted with f-strings. |
+| `02-json.py` | Reads a `.json` file with the standard `json` library and reports on its contents. Same processing as `01-basics.py`, but the data comes from a file instead of being hard-coded — data separated from code. |
 | `03-cli.py` | Reports on VMs from a JSON file shaped like a real `az vm list -d` response. Takes the file path as a CLI argument (`argparse`), handles missing-file and malformed-JSON errors with distinct exit codes, and reads nested fields safely via `.get()` to avoid `KeyError`. |
 
 ## Usage

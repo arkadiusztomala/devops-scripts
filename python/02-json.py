@@ -1,14 +1,14 @@
 import json
 
-licznik = 0
+running = 0
 
-with open("maszyny.json") as plik:
-    maszyny = json.load(plik)
+with open("vms.json") as file:
+    vms = json.load(file)
 
-for maszyna in maszyny:
-    print(f"Serwer: {maszyna['nazwa']} ({maszyna['region']}) - {maszyna['cpu']} CPU - {maszyna['status']}")
+for vm in vms:
+    size = vm.get("hardwareProfile", {}).get("vmSize", "empty")
+    print(f"Server: {vm['name']} ({vm['location']}) - {size} - {vm['powerState']}")
+    if vm["powerState"] == "VM running":
+        running += 1
 
-    if maszyna["status"] == "running":
-        licznik += 1
-
-print(f"Uruchomionych: {licznik} z {len(maszyny)}")
+print(f"Running: {running} of {len(vms)}")
