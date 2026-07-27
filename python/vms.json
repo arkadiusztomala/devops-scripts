@@ -1,0 +1,46 @@
+[
+  {
+    "name": "web-01",
+    "location": "germanywestcentral",
+    "powerState": "VM running",
+    "provisioningState": "Succeeded",
+    "hardwareProfile": {
+      "vmSize": "Standard_B1s"
+    },
+    "storageProfile": {
+      "osDisk": {
+        "osType": "Linux"
+      }
+    }
+  },
+
+  {
+    "name": "web-02",
+    "location": "germanynorth",
+    "powerState": "VM deallocated",
+    "provisioningState": "Succeeded",
+    "hardwareProfile": {
+      "vmSize": "Standard_B2s"
+    },
+    "storageProfile": {
+      "osDisk": {
+        "osType": "Linux"
+      }
+    }
+  },
+
+  {
+    "name": "db-01",
+    "location": "germanynorth",
+    "powerState": "VM running",
+    "provisioningState": "Succeeded",
+    "hardwareProfile": {
+      "vmSize": "Standard_B2s"
+    },
+    "storageProfile": {
+      "osDisk": {
+        "osType": "Linux"
+      }
+    }
+  }
+]

@@ -2,27 +2,27 @@ import argparse
 import json
 import sys
 
-parser = argparse.ArgumentParser(description="Raport maszyn z pliku JSON")
-parser.add_argument("plik", help="ścieżka do pliku JSON z serverami")
+parser = argparse.ArgumentParser(description="Reads a JSON file containing VM information and prints the status of each VM.")
+parser.add_argument("file", help="Path to the JSON file containing VM information")
 args = parser.parse_args()
 
 try:
-    with open(args.plik) as plik:
-        server_list = json.load(plik)
+    with open(args.file) as file:
+        vms = json.load(file)
 except FileNotFoundError:
-    print(f"Błąd: plik nie istnieje: {args.plik}", file=sys.stderr)
-    sys.exit(2)
+    print(f"Error: file not found: {args.file}", file=sys.stderr)
+    sys.exit(4)
 except json.JSONDecodeError:
-    print(f"Błąd: plik nie jest poprawnym JSON-em: {args.plik}", file=sys.stderr)
+    print(f"Error: not valid JSON: {args.file}", file=sys.stderr)
     sys.exit(3)
 
 counter = 0
 
-for server in server_list:
-    print(f"Serwer: {server['nazwa']} ({server['region']}) - {server['cpu']} CPU - {server['status']}")
+for vm in vms:
+    print(f"Server: {vm.get('name')} ({vm.get('location')}) - {vm.get('hardwareProfile', {}).get('vmSize', 'empty')} - {vm.get('powerState')}")
 
-    if server["status"] == "running":
+    if vm.get('powerState') == "VM running":
         counter += 1
 
-print(f"Uruchomionych: {counter} z {len(server_list)}")
+print(f"Running: {counter} out of {len(vms)}")
 sys.exit(0)
